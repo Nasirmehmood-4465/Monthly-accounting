@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Car Wash PRO MAX</title>
+<link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div class="header">
+        <h1>🚗 Car Wash PRO MAX</h1>
+        <!-- <p>Har Month Alag • Today Alag • All Details Ek Jaga</p> -->
+    </div>
+    <div class="grid3">
+        <div class="card-stat s1">
+            <h3 id="lblMonth">THIS MONTH</h3>
+            <h2 id="valMonth">Rs 0</h2>
+            <p id="cntMonth">0 Flats</p>
+        </div>
+        <div class="card-stat s2">
+            <h3>TODAY</h3>
+            <h2 id="valToday">Rs 0</h2>
+            <p id="cntToday">0 Entries</p>
+        </div>
+        <div class="card-stat s3">
+            <h3>TOTAL YEAR</h3>
+            <h2 id="valYear">Rs 0</h2>
+            <p id="cntYear">0 Total</p>
+        </div>
+    </div>
+    <div class="box">
+        <h3>➕ New Collection</h3>
+        <input id="flatNo" placeholder="Flat Number A-101">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="amount" type="number"
+                value="1500"><select id="multi">
+                <option value="1">1 Month</option>
+                <option value="2">2 Months</option>
+                <option value="3">3 Months</option>
+                <option value="4">4 Months</option>
+                <option value="5" selected>5 Months</option>
+                <option value="6">6 Months</option>
+            </select></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div><label style="font-size:11px">Wash Month</label><input id="washMonth" type="month"></div>
+            <div><label style="font-size:11px">Pay Date</label><input id="payDate" type="date"></div>
+        </div>
+        <button class="btn btn-main" onclick="addEntry()">💰 Collect & Save</button>
+    </div>
+    <div class="box">
+        <h3>📅 Months</h3>
+        <div id="monthGrid" class="month-grid"></div>
+    </div>
+    <div class="box">
+        <div style="display:flex;gap:8px;margin-bottom:12px"><button class="tab active" id="tabToday"
+                onclick="switchTab('today')">📋 Today</button><button class="tab" id="tabMonth"
+                onclick="switchTab('month')">📅 <span id="tabMonthLabel">Month</span></button><button class="tab"
+                id="tabAll" onclick="switchTab('all')">📊 All</button></div>
+        <div id="viewToday"></div>
+        <div id="viewMonth" style="display:none"></div>
+        <div id="viewAll" style="display:none"></div>
+    </div>
+    <div class="box">
+        <h3>📈 Saal Ka Summary</h3>
+        <div id="yearSummary"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
