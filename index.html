@@ -1,74 +1,150 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Car Wash PRO MAX</title>
-<link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Wash PRO MAX</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="header">
-        <h1>🚗 Car Wash PRO MAX</h1>
-        <!-- <p>Har Month Alag • Today Alag • All Details Ek Jaga</p> -->
+
+  <div class="header">
+    <div class="header-inner">
+      <h1>My Cash Book</h1>
+      <div class="nav-switch">
+        <button type="button" class="nav-btn active" id="navIncome" onclick="switchPage('income')">💰 Collection</button>
+        <button type="button" class="nav-btn" id="navExpense" onclick="switchPage('expense')">💸 Expense</button>
+      </div>
     </div>
+  </div>
+
+  <!-- PAGE 1: COLLECTION -->
+  <div id="pageIncome">
     <div class="grid3">
-        <div class="card-stat s1">
-            <h3 id="lblMonth">THIS MONTH</h3>
-            <h2 id="valMonth">Rs 0</h2>
-            <p id="cntMonth">0 Flats</p>
-        </div>
-        <div class="card-stat s2">
-            <h3>TODAY</h3>
-            <h2 id="valToday">Rs 0</h2>
-            <p id="cntToday">0 Entries</p>
-        </div>
-        <div class="card-stat s3">
-            <h3>TOTAL YEAR</h3>
-            <h2 id="valYear">Rs 0</h2>
-            <p id="cntYear">0 Total</p>
-        </div>
-    </div>
-    <div class="box">
-        <h3>➕ New Collection</h3>
-        <input id="flatNo" placeholder="Flat Number A-101">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input id="amount" type="number"
-                value="1500"><select id="multi">
-                <option value="1">1 Month</option>
-                <option value="2">2 Months</option>
-                <option value="3">3 Months</option>
-                <option value="4">4 Months</option>
-                <option value="5" selected>5 Months</option>
-                <option value="6">6 Months</option>
-            </select></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-            <div><label style="font-size:11px">Wash Month</label><input id="washMonth" type="month"></div>
-            <div><label style="font-size:11px">Pay Date</label><input id="payDate" type="date"></div>
-        </div>
-        <button class="btn btn-main" onclick="addEntry()">💰 Collect & Save</button>
-    </div>
-    <div class="box">
-        <h3>📅 Months</h3>
-        <div id="monthGrid" class="month-grid"></div>
-    </div>
-    <div class="box">
-        <div style="display:flex;gap:8px;margin-bottom:12px"><button class="tab active" id="tabToday"
-                onclick="switchTab('today')">📋 Today</button><button class="tab" id="tabMonth"
-                onclick="switchTab('month')">📅 <span id="tabMonthLabel">Month</span></button><button class="tab"
-                id="tabAll" onclick="switchTab('all')">📊 All</button></div>
-        <div id="viewToday"></div>
-        <div id="viewMonth" style="display:none"></div>
-        <div id="viewAll" style="display:none"></div>
-    </div>
-    <div class="box">
-        <h3>📈 Saal Ka Summary</h3>
-        <div id="yearSummary"></div>
+      <div class="card-stat s1">
+        <h3 id="lblMonth">THIS MONTH</h3>
+        <h2 id="valMonth">Rs 0</h2>
+        <p id="cntMonth">0 Flats</p>
+      </div>
+      <div class="card-stat s2">
+        <h3>TODAY</h3>
+        <h2 id="valToday">Rs 0</h2>
+        <p id="cntToday">0 Entries</p>
+      </div>
+      <div class="card-stat s3">
+        <h3>NET PROFIT</h3>
+        <h2 id="valNet">Rs 0</h2>
+        <p id="cntYear">0 Total</p>
+      </div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="box">
+      <h3>➕ New Collection</h3>
+      <input id="flatNo" placeholder="Flat Number A-101">
+      <div class="row2">
+        <input id="amount" type="number" value="1500">
+        <select id="multi">
+          <option value="1" selected>1 Month</option>
+          <option value="2">2 Months</option>
+          <option value="3">3 Months</option>
+          <option value="4">4 Months</option>
+          <option value="5">5 Months</option>
+          <option value="6">6 Months</option>
+        </select>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Wash Month</label>
+          <input id="washMonth" type="month">
+        </div>
+        <div>
+          <label>Pay Date</label>
+          <input id="payDate" type="date">
+        </div>
+      </div>
+      <button type="button" class="btn-main" onclick="addEntry()">💰 Collect & Save</button>
+    </div>
+
+    <div class="box">
+      <h3>📅 Months</h3>
+      <div id="monthGrid" class="month-grid"></div>
+    </div>
+
+    <div class="box">
+      <div class="tabs-bar">
+        <button type="button" class="tab active" id="tabToday" onclick="switchTab('today')">📋 Today</button>
+        <button type="button" class="tab" id="tabMonth" onclick="switchTab('month')">📅 <span id="tabMonthLabel">Month</span></button>
+        <button type="button" class="tab" id="tabAll" onclick="switchTab('all')">📊 All</button>
+      </div>
+      <div id="viewToday" class="table-wrap"></div>
+      <div id="viewMonth" class="table-wrap" style="display:none"></div>
+      <div id="viewAll" class="table-wrap" style="display:none"></div>
+    </div>
+
+    <div class="box">
+      <h3>📈 Saal Ka Summary</h3>
+      <div id="yearSummary"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: EXPENSE -->
+  <div id="pageExpense" style="display:none">
+    <div class="grid3">
+      <div class="card-stat s2">
+        <h3 id="expLblMonth">THIS MONTH EXP</h3>
+        <h2 id="expValMonth" class="txt-red">Rs 0</h2>
+        <p id="expCntMonth">0 Items</p>
+      </div>
+      <div class="card-stat s1">
+        <h3>TODAY EXP</h3>
+        <h2 id="expValToday" class="txt-red">Rs 0</h2>
+        <p id="expCntToday">0 Items</p>
+      </div>
+      <div class="card-stat s3">
+        <h3>TOTAL EXPENSE</h3>
+        <h2 id="expValTotal" class="txt-red">Rs 0</h2>
+        <p id="expCntTotal">0 Total</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>💸 Add New Expense</h3>
+      <input id="expTitle" placeholder="Kharcha (e.g. Shampoo, Cloth, Boy Salary)">
+      <div class="row2">
+        <input id="expAmount" type="number" placeholder="Amount (Rs)">
+        <select id="expCat">
+          <option value="Material">🧴 Shampoo / Material</option>
+          <option value="Other">Breakfast</option>
+          <option value="Other">Lunch</option>
+          <option value="Other">Dinner</option>
+          <option value="Other">📦 Other Kharcha</option>
+        </select>
+      </div>
+      <div>
+        <label>Expense Date</label>
+        <input id="expDate" type="date">
+      </div>
+      <button type="button" class="btn-main btn-exp" onclick="addExpense()">💸 Save Expense</button>
+    </div>
+
+    <div class="box">
+      <h3>📅 Expense Months</h3>
+      <div id="expMonthGrid" class="month-grid"></div>
+    </div>
+
+    <div class="box">
+      <div class="tabs-bar">
+        <button type="button" class="tab active" id="expTabMonth" onclick="switchExpTab('month')">📅 <span id="expTabMonthLabel">Month</span></button>
+        <button type="button" class="tab" id="expTabToday" onclick="switchExpTab('today')">📋 Today</button>
+        <button type="button" class="tab" id="expTabAll" onclick="switchExpTab('all')">📊 All</button>
+      </div>
+      <div id="expViewMonth" class="table-wrap"></div>
+      <div id="expViewToday" class="table-wrap" style="display:none"></div>
+      <div id="expViewAll" class="table-wrap" style="display:none"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
-
 </html>

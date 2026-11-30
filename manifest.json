@@ -1,16 +1,20 @@
 {
-  "name": "Nasir Car Wash",
-  "short_name": "Car Wash",
-  "start_url": ".",
+  "id": "/my-cash-book",
+  "name": "My Cash Book",
+  "short_name": "Cash Book",
+  "description": "Rozana hisab kitab aur cash management",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "description": "Flat wise car wash hisab",
+  "orientation": "portrait",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3771/3771417.png",
+      "src": "https://flaticon.com",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
