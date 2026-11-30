@@ -354,6 +354,26 @@ td {
   font-size: 0.86rem;
 }
 
+.export-btn {
+  background-color: #059669;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.export-btn:active {
+  background-color: #047857;
+  transform: scale(0.98);
+}
+
+
 @media (max-width: 360px) {
   .grid3,
   .row2 {

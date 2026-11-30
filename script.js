@@ -297,3 +297,53 @@ localStorage.setItem('washProMaxExp', JSON.stringify(expenses));
 renderAll();
 }
 init();
+function exportAllToCSV() {
+  if (data.length === 0 && expenses.length === 0) {
+    alert("Export karne ke liye koi record mojood nahi hai!");
+    return;
+  }
+
+  // Excel ke columns
+  let csvContent = "Record Type,Flat / Item,Category / Wash Month,Date,Amount (Rs)\n";
+
+  // 1. Income (Flats) ki entries shamil karna
+  data.forEach(d => {
+    const flat = `"${(d.flat || "").replace(/"/g, '""')}"`;
+    const washMonth = d.washMonth || "";
+    const payDate = d.payDate || "";
+    const amount = d.amount || 0;
+
+    csvContent += `Income,${flat},Month: ${washMonth},${payDate},${amount}\n`;
+  });
+
+  // 2. Expenses (Kharcha) ki entries shamil karna
+  expenses.forEach(e => {
+    const title = `"${(e.title || "").replace(/"/g, '""')}"`;
+    const cat = `"${(e.cat || "").replace(/"/g, '""')}"`;
+    const date = e.date || "";
+    const amount = e.amount || 0;
+
+    csvContent += `Expense,${title},${cat},${date},-${amount}\n`;
+  });
+
+  // 3. Aakhir mein Total Summary add karna
+  const totalInc = data.reduce((s, d) => s + d.amount, 0);
+  const totalExp = expenses.reduce((s, e) => s + e.amount, 0);
+  const netProfit = totalInc - totalExp;
+
+  csvContent += `\n,,,Total Income,${totalInc}\n`;
+  csvContent += `,,,Total Expense,${totalExp}\n`;
+  csvContent += `,,,Net Balance,${netProfit}\n`;
+
+  // File download karwana
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(blob);
+  const today = getLocalDateStr();
+
+  link.setAttribute("href", url);
+  link.setAttribute("download", `My_Cash_Book_${today}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
